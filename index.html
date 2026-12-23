@@ -1868,7 +1868,7 @@ function handleSpeaker(btn){
     event?'Event: '+event:'',
     bio?'Bio: '+bio:''
   ].filter(Boolean).join(' | ');
-  fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/rsvp',{
+  fetch('https://volunteer.healthmatters.clinic/api/public/rsvp',{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({eventId:'unstoppable-speaker-2026',eventTitle:'Speaker Application - Unstoppable Experience',eventDate:'May 2026',name:name,email:email,phone:'',needs:'Speaker Application: '+needs,source:'Take Action LA Speaker Form'})
   }).then(()=>{
@@ -1900,7 +1900,7 @@ function handleSignup(){
   if(!email){document.getElementById('s-email').focus();return;}
   const btn=document.getElementById('s-btn');
   btn.textContent='Sending...';btn.disabled=true;
-  fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/rsvp',{
+  fetch('https://volunteer.healthmatters.clinic/api/public/rsvp',{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({eventId:'unstoppable-experience-2026',eventTitle:'The Unstoppable Experience',eventDate:'May 2026',name:name,email:email,phone:'',needs:'Newsletter signup',source:'Take Action LA Landing Page'})
   }).then(()=>{
